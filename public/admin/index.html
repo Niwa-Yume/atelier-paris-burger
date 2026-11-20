@@ -139,7 +139,7 @@ $('bout').addEventListener('click',function(){api('/api/admin/logout',{}).then(m
 function charger(){return api('/api/admin/reservations').then(function(d){data=d.reservations;
   var serv=data.filter(function(r){return r.servi_at}).length;
   $('nres').textContent=data.length;$('nserv').textContent=serv;$('nrest').textContent=d.restantes;
-  var sel=$('fcr');if(sel.options.length===1)d.creneaux.forEach(function(c){var o=document.createElement('option');o.value=c.cle;o.textContent=c.cle;sel.appendChild(o)});
+  var sel=$('fcr');sel.hidden=!d.creneaux.length;if(sel.options.length===1)d.creneaux.forEach(function(c){var o=document.createElement('option');o.value=c.cle;o.textContent=c.cle;sel.appendChild(o)});
   rendre()})}
 
 function rendre(){
@@ -153,7 +153,7 @@ function rendre(){
     var li=document.createElement('li');li.className='r'+(r.servi_at?' servi':'');li.id='r-'+r.code;
     var n=document.createElement('span');n.className='nom';n.textContent=r.prenom;
     var m=document.createElement('span');m.className='meta';
-    m.innerHTML='<code></code> · '+r.creneau+' · <span class="t"></span>'+(r.servi_at?' · servi à '+heure(r.servi_at):'');
+    m.innerHTML='<code></code>'+(r.creneau?' · '+r.creneau:'')+' · <span class="t"></span>'+(r.servi_at?' · servi à '+heure(r.servi_at):'');
     m.querySelector('code').textContent=lisible(r.code);m.querySelector('.t').textContent=r.tel;
     if(r.email_statut==='erreur'){var b=document.createElement('span');b.innerHTML=' <span class="badge">e-mail non parti</span> <button class="lien" type="button">Renvoyer</button>';
       b.querySelector('button').addEventListener('click',function(){api('/api/admin/renvoyer',{code:r.code}).then(function(d){toast(d.email_statut==='envoye'?'E-mail renvoyé.':'Toujours en erreur.');charger()})});m.appendChild(b)}
@@ -170,7 +170,7 @@ function servir(code,oui){return api('/api/admin/servi',{code:code,servi:oui}).t
 function ouvrirFiche(code){
   var r=data.filter(function(x){return x.code===code})[0],f=$('fiche'),et=$('fetat'),b=$('fservi');f.hidden=false;
   if(!r){et.className='etat ko';et.textContent='Code inconnu';$('fnom').textContent=lisible(code);$('fcre').textContent='Aucune réservation avec ce code.';$('fcode').textContent='';b.hidden=true;return}
-  $('fnom').textContent=r.prenom;$('fcre').textContent='Créneau '+r.creneau+' · '+r.tel;$('fcode').textContent=lisible(r.code);
+  $('fnom').textContent=r.prenom;$('fcre').textContent=(r.creneau?'Créneau '+r.creneau+' · ':'')+r.tel;$('fcode').textContent=lisible(r.code);
   if(r.servi_at){et.className='etat ko';et.textContent='Déjà servi à '+heure(r.servi_at);b.hidden=true}
   else{et.className='etat ok';et.textContent='Réservation valable';b.hidden=false;b.onclick=function(){servir(r.code,true).then(fermerFiche)}}
   b.hidden||b.focus()}

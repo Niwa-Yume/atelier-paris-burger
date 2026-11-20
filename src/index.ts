@@ -130,7 +130,8 @@ app.post('/api/reserver', async (c) => {
   if (prenom.length < 2 || prenom.length > 40) return json(c, { erreur: 'champ', champ: 'prenom' }, 400);
   if (!RE_EMAIL.test(email) || email.length > 254) return json(c, { erreur: 'champ', champ: 'email' }, 400);
   if (!tel) return json(c, { erreur: 'champ', champ: 'tel' }, 400);
-  if (!listeCreneaux(e.CRENEAUX).includes(creneau)) return json(c, { erreur: 'champ', champ: 'creneau' }, 400);
+  const creneaux = listeCreneaux(e.CRENEAUX); // vide = pas de choix d'heure
+  if (creneaux.length ? !creneaux.includes(creneau) : creneau !== '') return json(c, { erreur: 'champ', champ: 'creneau' }, 400);
   if (b.accord !== true) return json(c, { erreur: 'champ', champ: 'accord' }, 400);
 
   const ip = c.req.header('cf-connecting-ip');

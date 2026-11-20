@@ -8,7 +8,7 @@ const BASE = process.env.BASE ?? 'http://localhost:8788';
 const PIN = process.env.ADMIN_PIN ?? '123456';
 const run = Date.now().toString(36);
 const post = (p, b, h = {}) => fetch(BASE + p, { method: 'POST', headers: { 'content-type': 'application/json', ...h }, body: JSON.stringify(b) });
-const resa = (i, extra = {}) => ({ prenom: 'Test ' + i, email: `t${i}.${run}@exemple.ch`, tel: `079 ${String(run.length * 100 + i).padStart(3, '0')} ${run.slice(-2).replace(/\D/g, '1').padStart(2, '0')} ${String(10 + i)}`.replace(/[a-z]/g, '1'), creneau: '11h30', lang: 'fr', accord: true, turnstile: 'x', ...extra });
+const resa = (i, extra = {}) => ({ prenom: 'Test ' + i, email: `t${i}.${run}@exemple.ch`, tel: `079 ${String(run.length * 100 + i).padStart(3, '0')} ${run.slice(-2).replace(/\D/g, '1').padStart(2, '0')} ${String(10 + i)}`.replace(/[a-z]/g, '1'), creneau: '', lang: 'fr', accord: true, turnstile: 'x', ...extra });
 
 let cookie = '';
 let codes = [];

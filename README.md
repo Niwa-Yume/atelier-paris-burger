@@ -72,7 +72,7 @@ BASE=http://localhost:8788 npm test
 | --- | --- |
 | `CAPACITE` | 200 |
 | `CAPACITE_PAR_CRENEAU` | 0 (pas de limite par créneau) |
-| `CRENEAUX` | 11h30,12h30,18h30,19h30 (garder en phase avec les boutons des 3 pages Réserver) |
+| `CRENEAUX` | vide = pas de choix d'heure. Pour remettre des créneaux : `11h30,12h30,…` ici **et** le `<fieldset>` des 3 pages Réserver (voir l'historique git) |
 | `OUVERTURE_RESA` / `FERMETURE_RESA` | 24 nov. 2026 00:00 → 1er déc. 2026 20:30 (heure de Genève) |
 
 Avant l'ouverture, le formulaire affiche « Les réservations ouvrent le 24 novembre » ; une fois complet, « C'est complet ».

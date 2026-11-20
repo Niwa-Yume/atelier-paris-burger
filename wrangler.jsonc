@@ -24,14 +24,14 @@
   ],
 
   "vars": {
-    "SITE_URL": "https://atelier-paris-burger.A-REMPLACER.workers.dev",
+    "SITE_URL": "https://atelier-paris-burger.com",
     "CAPACITE": "200",
     "CAPACITE_PAR_CRENEAU": "0",
-    "CRENEAUX": "11h30,12h30,18h30,19h30",
+    "CRENEAUX": "",
     "OUVERTURE_RESA": "2026-11-24T00:00:00+01:00",
     "FERMETURE_RESA": "2026-12-01T20:30:00+01:00",
     "TURNSTILE_SITE_KEY": "A-REMPLACER",
-    "BREVO_SENDER_EMAIL": "bonjour@A-REMPLACER.ch",
+    "BREVO_SENDER_EMAIL": "info@atelier-paris-burger.com",
     "BREVO_SENDER_NAME": "Atelier Paris Burger",
     "BREVO_LIST_ID": "",
     "BREVO_ATTR_PRENOM": "PRENOM"

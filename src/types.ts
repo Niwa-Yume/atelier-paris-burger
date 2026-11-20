@@ -6,7 +6,7 @@ export interface Env {
   SITE_URL: string;              // https://domaine.ch, sans / final
   CAPACITE: string;              // nombre total de burgers, ex. "200"
   CAPACITE_PAR_CRENEAU: string;  // "0" = pas de limite par créneau
-  CRENEAUX: string;              // "11h30,12h30,18h30,19h30"
+  CRENEAUX: string;              // "11h30,12h30,18h30,19h30" ; vide = pas de choix d'heure
   OUVERTURE_RESA: string;        // ISO 8601, ex. "2026-11-24T00:00:00+01:00"
   FERMETURE_RESA: string;        // ISO 8601
   TURNSTILE_SITE_KEY: string;
