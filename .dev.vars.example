@@ -1,0 +1,12 @@
+# Copier en .dev.vars pour le développement local (jamais commité)
+SITE_URL=http://localhost:8787
+ADMIN_PIN=123456
+# Clés de test officielles Turnstile (passent toujours)
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Mettre 1 pour couper le captcha en local sans réseau
+TURNSTILE_DESACTIVE=0
+# Laisser vide : aucun e-mail envoyé, le lien du billet s'affiche dans la console
+BREVO_API_KEY=
+# Ouvrir la fenêtre de réservation en local
+OUVERTURE_RESA=2026-01-01T00:00:00+01:00

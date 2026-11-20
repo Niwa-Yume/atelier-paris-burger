@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "atelier-paris-burger",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Site statique servi directement par Cloudflare (gratuit, illimité).
+  // Le Worker ne passe que sur /api/* et /billet/*.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/billet/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "apb",
+      "database_id": "A-REMPLACER-apres-wrangler-d1-create",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    "SITE_URL": "https://atelier-paris-burger.A-REMPLACER.workers.dev",
+    "CAPACITE": "200",
+    "CAPACITE_PAR_CRENEAU": "0",
+    "CRENEAUX": "11h30,12h30,18h30,19h30",
+    "OUVERTURE_RESA": "2026-11-24T00:00:00+01:00",
+    "FERMETURE_RESA": "2026-12-01T20:30:00+01:00",
+    "TURNSTILE_SITE_KEY": "A-REMPLACER",
+    "BREVO_SENDER_EMAIL": "bonjour@A-REMPLACER.ch",
+    "BREVO_SENDER_NAME": "Atelier Paris Burger",
+    "BREVO_LIST_ID": "",
+    "BREVO_ATTR_PRENOM": "PRENOM"
+  },
+
+  "observability": { "enabled": true }
+}

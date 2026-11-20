@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7F0F28">
+<title>Comptoir · Atelier Paris Burger</title>
+<link rel="icon" href="/img/logo/apb-mark-or.svg" type="image/svg+xml">
+<style>
+:root{--merlot:#7F0F28;--peach:#F9EDDC;--or:#D99125;--wood:#121416;--vert:#1E6B3A;--gris:#6b6660;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--peach);color:var(--wood);font:16px/1.4 var(--sans);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--merlot);color:var(--peach);padding:10px 14px calc(10px) ;padding-top:max(10px,env(safe-area-inset-top))}
+.l1{display:flex;align-items:center;gap:10px}
+.l1 img{height:13px;width:auto}
+.l1 .sp{flex:1}
+.compte{display:flex;gap:16px;margin-top:8px;font-size:14px}
+.compte b{font-size:22px;color:#E0A347;font-variant-numeric:tabular-nums}
+.ib{background:none;border:1px solid rgba(249,237,220,.5);border-radius:4px;padding:7px 10px;color:var(--peach);font-size:14px;text-decoration:none}
+main{padding:12px 14px 80px;max-width:720px;margin:0 auto}
+.outils{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+.outils input,.outils select{min-height:48px;padding:0 12px;border:1px solid rgba(127,15,40,.35);border-radius:4px;background:#fffaf2;width:100%}
+.filtres{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.filtres button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--merlot);border-radius:20px;background:none;color:var(--merlot);font-size:14px}
+.filtres button[aria-pressed=true]{background:var(--merlot);color:var(--peach)}
+ul{list-style:none;margin:0;padding:0}
+li.r{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px;background:#fff;border:1px solid rgba(127,15,40,.15);border-radius:6px;margin-bottom:8px}
+li.r.servi{background:#f1ece4;color:var(--gris)}
+li.r.cible{outline:3px solid var(--or);outline-offset:2px}
+.nom{font-weight:700;font-size:18px}
+.meta{font-size:13px;color:var(--gris);grid-column:1}
+.meta code{font-size:14px;color:var(--merlot);letter-spacing:1px}
+.act{grid-row:1/span 2;grid-column:2;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.bservi{min-height:52px;min-width:108px;border:0;border-radius:6px;background:var(--vert);color:#fff;font-weight:700;font-size:17px}
+.bannul{min-height:36px;border:1px solid var(--gris);border-radius:6px;background:none;color:var(--gris);font-size:13px}
+.badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:12px;font-weight:700;background:var(--merlot);color:var(--peach)}
+.badge.ok{background:var(--vert)}
+.lien{background:none;border:0;padding:0;color:var(--merlot);text-decoration:underline;font-size:13px}
+.vide{padding:30px 0;text-align:center;color:var(--gris)}
+/* Fiche ouverte par le QR */
+.fiche{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(18,20,22,.7)}
+.fiche>div{width:100%;max-width:420px;padding:26px 22px;border-radius:10px;background:#fff;text-align:center}
+.fiche .etat{margin:0 0 6px;font-weight:800;font-size:15px;letter-spacing:.5px;text-transform:uppercase}
+.fiche .etat.ok{color:var(--vert)}.fiche .etat.ko{color:var(--merlot)}
+.fiche h2{margin:0;font-size:30px}
+.fiche p{margin:6px 0}
+.fiche .bservi{width:100%;min-height:64px;margin-top:16px;font-size:20px}
+.fiche .fermer{margin-top:10px;width:100%;min-height:44px;border:1px solid var(--gris);border-radius:6px;background:none}
+/* Connexion */
+.login{max-width:340px;margin:12vh auto 0;padding:0 20px;text-align:center}
+.login h1{font-size:22px;color:var(--merlot)}
+.login input{width:100%;min-height:56px;padding:0 14px;border:1px solid rgba(127,15,40,.4);border-radius:6px;background:#fffaf2;font-size:26px;letter-spacing:8px;text-align:center}
+.login button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:6px;background:var(--merlot);color:var(--peach);font-weight:700}
+.err{color:var(--merlot);font-weight:700;min-height:1.4em}
+/* Scanner */
+.scan{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+.scan video{flex:1;width:100%;object-fit:cover}
+.scan button{min-height:56px;border:0;background:var(--merlot);color:var(--peach);font-weight:700}
+.toast{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:30;padding:10px 16px;border-radius:6px;background:var(--wood);color:var(--peach);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="login" id="login" hidden>
+  <img src="/img/logo/apb-mark-or.svg" width="64" height="64" alt="">
+  <h1>Comptoir</h1>
+  <form id="flogin">
+    <label for="pin" style="display:block;margin-bottom:8px">Code PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+    <button type="submit">Entrer</button>
+    <p class="err" id="lerr" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="l1">
+      <img src="/img/logo/apb-logotype.svg" alt="Atelier Paris Burger">
+      <span class="sp"></span>
+      <button class="ib" id="bscan" type="button" hidden>Scanner</button>
+      <a class="ib" href="/api/admin/export.csv">CSV</a>
+      <button class="ib" id="bout" type="button">Sortir</button>
+    </div>
+    <div class="compte" aria-live="polite">
+      <span><b id="nres">–</b> réservés</span>
+      <span><b id="nserv">–</b> servis</span>
+      <span><b id="nrest">–</b> places libres</span>
+    </div>
+  </header>
+  <main>
+    <div class="outils">
+      <input id="q" type="search" placeholder="Prénom, e-mail, téléphone ou code" aria-label="Rechercher" autocomplete="off">
+      <select id="fcr" aria-label="Créneau"><option value="">Tous créneaux</option></select>
+    </div>
+    <div class="filtres" role="group" aria-label="Filtrer">
+      <button type="button" data-f="tous" aria-pressed="true">Tous</button>
+      <button type="button" data-f="aservir" aria-pressed="false">À servir</button>
+      <button type="button" data-f="servis" aria-pressed="false">Servis</button>
+    </div>
+    <p id="aide" style="font-size:13px;color:var(--gris);margin:0 0 12px">Scannez le QR code du client avec l’appareil photo du téléphone : sa fiche s’ouvre ici.</p>
+    <ul id="liste"></ul>
+  </main>
+</div>
+
+<div class="fiche" id="fiche" role="dialog" aria-modal="true" aria-labelledby="fnom" hidden><div>
+  <p class="etat" id="fetat"></p>
+  <h2 id="fnom"></h2>
+  <p id="fcre"></p>
+  <p><code id="fcode"></code></p>
+  <button class="bservi" id="fservi" type="button">Servi</button>
+  <button class="fermer" id="ffermer" type="button">Fermer</button>
+</div></div>
+
+<div class="scan" id="scan" hidden><video id="vid" playsinline muted></video><button type="button" id="scanstop">Fermer le scanner</button></div>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var data=[],filtre='tous',timer=null;
+function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(function(){e.hidden=true},2600)}
+function api(url,body){return fetch(url,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+  .then(function(r){if(r.status===401&&url!=='/api/admin/login'){montrerLogin();throw new Error('session')}return r.json().then(function(d){d._s=r.status;return d})})}
+function lisible(c){return c.slice(0,4)+'-'+c.slice(4)}
+function heure(iso){return new Date(iso).toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Zurich'})}
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+
+function montrerLogin(){$('app').hidden=true;$('login').hidden=false;clearInterval(timer);$('pin').focus()}
+$('flogin').addEventListener('submit',function(e){e.preventDefault();$('lerr').textContent='';
+  api('/api/admin/login',{pin:$('pin').value}).then(function(d){
+    if(d.ok){$('pin').value='';demarrer();return}
+    $('lerr').textContent=d.erreur==='trop_essais'?'Trop d’essais. Réessayez dans 15 minutes.':d.erreur==='pin_non_configure'?'PIN non configuré sur le serveur.':'Code incorrect.'})});
+$('bout').addEventListener('click',function(){api('/api/admin/logout',{}).then(montrerLogin)});
+
+function charger(){return api('/api/admin/reservations').then(function(d){data=d.reservations;
+  var serv=data.filter(function(r){return r.servi_at}).length;
+  $('nres').textContent=data.length;$('nserv').textContent=serv;$('nrest').textContent=d.restantes;
+  var sel=$('fcr');if(sel.options.length===1)d.creneaux.forEach(function(c){var o=document.createElement('option');o.value=c.cle;o.textContent=c.cle;sel.appendChild(o)});
+  rendre()})}
+
+function rendre(){
+  var q=norm($('q').value).replace(/[\s-]/g,''),cr=$('fcr').value,ul=$('liste');ul.textContent='';
+  var l=data.filter(function(r){
+    if(filtre==='aservir'&&r.servi_at)return false;if(filtre==='servis'&&!r.servi_at)return false;if(cr&&r.creneau!==cr)return false;
+    if(!q)return true;return (norm(r.prenom)+norm(r.email)+r.tel.replace(/\D/g,'')+r.code.toLowerCase()).replace(/\s/g,'').indexOf(q.replace(/^0/,''))>=0});
+  l.sort(function(a,b){return a.creneau<b.creneau?-1:a.creneau>b.creneau?1:a.prenom.localeCompare(b.prenom,'fr')});
+  if(!l.length){var v=document.createElement('li');v.className='vide';v.textContent=data.length?'Aucun résultat.':'Aucune réservation pour l’instant.';ul.appendChild(v);return}
+  l.forEach(function(r){
+    var li=document.createElement('li');li.className='r'+(r.servi_at?' servi':'');li.id='r-'+r.code;
+    var n=document.createElement('span');n.className='nom';n.textContent=r.prenom;
+    var m=document.createElement('span');m.className='meta';
+    m.innerHTML='<code></code> · '+r.creneau+' · <span class="t"></span>'+(r.servi_at?' · servi à '+heure(r.servi_at):'');
+    m.querySelector('code').textContent=lisible(r.code);m.querySelector('.t').textContent=r.tel;
+    if(r.email_statut==='erreur'){var b=document.createElement('span');b.innerHTML=' <span class="badge">e-mail non parti</span> <button class="lien" type="button">Renvoyer</button>';
+      b.querySelector('button').addEventListener('click',function(){api('/api/admin/renvoyer',{code:r.code}).then(function(d){toast(d.email_statut==='envoye'?'E-mail renvoyé.':'Toujours en erreur.');charger()})});m.appendChild(b)}
+    var a=document.createElement('div');a.className='act';
+    if(!r.servi_at){var s=document.createElement('button');s.type='button';s.className='bservi';s.textContent='Servi';s.addEventListener('click',function(){servir(r.code,true)});a.appendChild(s)}
+    else{var u=document.createElement('button');u.type='button';u.className='bannul';u.textContent='Annuler';u.addEventListener('click',function(){servir(r.code,false)});a.appendChild(u)}
+    li.appendChild(n);li.appendChild(a);li.appendChild(m);ul.appendChild(li)})}
+
+function servir(code,oui){return api('/api/admin/servi',{code:code,servi:oui}).then(function(d){
+  if(d.ok)toast(oui?'Servi : '+lisible(code):'Annulé');else if(d.erreur==='deja_servi')toast('Déjà servi à '+heure(d.servi_at));else toast('Introuvable');
+  return charger()})}
+
+/* Fiche ouverte par le QR : /admin/#c=CODE */
+function ouvrirFiche(code){
+  var r=data.filter(function(x){return x.code===code})[0],f=$('fiche'),et=$('fetat'),b=$('fservi');f.hidden=false;
+  if(!r){et.className='etat ko';et.textContent='Code inconnu';$('fnom').textContent=lisible(code);$('fcre').textContent='Aucune réservation avec ce code.';$('fcode').textContent='';b.hidden=true;return}
+  $('fnom').textContent=r.prenom;$('fcre').textContent='Créneau '+r.creneau+' · '+r.tel;$('fcode').textContent=lisible(r.code);
+  if(r.servi_at){et.className='etat ko';et.textContent='Déjà servi à '+heure(r.servi_at);b.hidden=true}
+  else{et.className='etat ok';et.textContent='Réservation valable';b.hidden=false;b.onclick=function(){servir(r.code,true).then(fermerFiche)}}
+  b.hidden||b.focus()}
+function fermerFiche(){$('fiche').hidden=true;if(location.hash)history.replaceState(null,'',location.pathname)}
+$('ffermer').addEventListener('click',fermerFiche);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('fiche').hidden)fermerFiche()});
+function lireHash(){var m=/c=([2-9A-HJKMNP-Z]{8})/.exec(location.hash);if(m)ouvrirFiche(m[1])}
+addEventListener('hashchange',function(){charger().then(lireHash)});
+
+/* Scanner intégré quand le navigateur sait lire les QR (Chrome Android). Sinon : appareil photo du téléphone. */
+if('BarcodeDetector' in window){$('bscan').hidden=false;$('aide').hidden=true}
+var flux=null;
+$('bscan').addEventListener('click',function(){var det=new BarcodeDetector({formats:['qr_code']}),v=$('vid');
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){flux=s;v.srcObject=s;$('scan').hidden=false;v.play();
+    (function boucle(){if(!flux)return;det.detect(v).then(function(c){var m=c[0]&&/c=([2-9A-HJKMNP-Z]{8})/.exec(c[0].rawValue);
+      if(m){arreter();charger().then(function(){ouvrirFiche(m[1])})}else requestAnimationFrame(boucle)}).catch(function(){requestAnimationFrame(boucle)})})()
+  }).catch(function(){toast('Caméra refusée')})});
+function arreter(){if(flux)flux.getTracks().forEach(function(t){t.stop()});flux=null;$('scan').hidden=true}
+$('scanstop').addEventListener('click',arreter);
+
+$('q').addEventListener('input',rendre);$('fcr').addEventListener('change',rendre);
+[].forEach.call(document.querySelectorAll('.filtres button'),function(b){b.addEventListener('click',function(){filtre=b.dataset.f;
+  [].forEach.call(document.querySelectorAll('.filtres button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});rendre()})});
+
+function demarrer(){$('login').hidden=true;$('app').hidden=false;charger().then(lireHash);clearInterval(timer);timer=setInterval(function(){if(!document.hidden&&$('fiche').hidden)charger()},20000)}
+charger().then(function(){$('login').hidden=true;$('app').hidden=false;lireHash();timer=setInterval(function(){if(!document.hidden&&$('fiche').hidden)charger()},20000)}).catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Pas de commande en ligne : les anciennes pages Commander mènent à la réservation
+/commander/*     /reserver/      301
+/commander       /reserver/      301
+/en/commander/*  /en/reserver/   301
+/en/commander    /en/reserver/   301
+/es/commander/*  /es/reserver/   301
+/es/commander    /es/reserver/   301

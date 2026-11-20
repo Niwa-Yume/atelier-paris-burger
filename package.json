@@ -1,0 +1,22 @@
+{
+  "name": "atelier-paris-burger",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply apb --local",
+    "db:migrate:remote": "wrangler d1 migrations apply apb --remote",
+    "deploy": "wrangler d1 migrations apply apb --remote && wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.13.19",
+    "uqr": "^0.1.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261120.1",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.165.0"
+  }
+}
