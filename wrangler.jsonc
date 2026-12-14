@@ -18,22 +18,22 @@
     {
       "binding": "DB",
       "database_name": "apb",
-      "database_id": "A-REMPLACER-apres-wrangler-d1-create",
+      "database_id": "537a5cf5-d8df-4e3a-85b7-3b905e87bb0c",
       "migrations_dir": "migrations"
     }
   ],
 
   "vars": {
-    "SITE_URL": "https://atelier-paris-burger.com",
+    "SITE_URL": "https://atelier-paris-burger.julien-castro.workers.dev",
     "CAPACITE": "200",
     "CAPACITE_PAR_CRENEAU": "0",
     "CRENEAUX": "",
     "OUVERTURE_RESA": "2026-11-24T00:00:00+01:00",
-    "FERMETURE_RESA": "2026-12-01T20:30:00+01:00",
-    "TURNSTILE_SITE_KEY": "A-REMPLACER",
+    "FERMETURE_RESA": "2026-12-19T23:00:00+01:00",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGKed5kN4i6CWG-D",
     "BREVO_SENDER_EMAIL": "info@atelier-paris-burger.com",
     "BREVO_SENDER_NAME": "Atelier Paris Burger",
-    "BREVO_LIST_ID": "",
+    "BREVO_LIST_ID": "3",
     "BREVO_ATTR_PRENOM": "PRENOM"
   },
 
