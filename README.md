@@ -79,7 +79,7 @@ Avant l'ouverture, le formulaire affiche « Les réservations ouvrent le 24 nove
 
 ## À compléter avant la mise en ligne
 
-- [ ] Raison sociale de l'exploitant et e-mail de contact dans les 3 pages confidentialité (`[RAISON SOCIALE…]`, `[E-MAIL DE CONTACT]`).
+- [x] Raison sociale (Atelier Paris Burger, succursale de Restaurant du Lac SA) et e-mail de contact dans les 3 pages confidentialité.
 - [ ] Créneaux confirmés par le restaurant (et limite par créneau ?).
 - [ ] Nom de domaine définitif, et qui le possède.
 - [ ] Limite Brevo gratuite : 300 e-mails / jour. 200 confirmations passent ; pas de rappel le même jour si tout part en un jour.
