@@ -24,7 +24,7 @@
   ],
 
   "vars": {
-    "SITE_URL": "https://atelier-paris-burger.julien-castro.workers.dev",
+    "SITE_URL": "https://atelier-paris-burger.com",
     "CAPACITE": "200",
     "CAPACITE_PAR_CRENEAU": "0",
     "CRENEAUX": "",
