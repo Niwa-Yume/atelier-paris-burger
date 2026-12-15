@@ -1080,9 +1080,12 @@ function fits(){return hero.offsetHeight<=innerHeight-(band?band.offsetHeight:0)
 function pin(){if(innerWidth===lw)return;lw=innerWidth;if(!fits()){H.classList.remove('seqon');couv.style.height='';return}H.classList.add('seqon');couv.style.height=(hero.offsetHeight+Math.round(innerHeight*(M?1.6:1.4)))+'px';size();kick()}
 function prog(){var t=couv.offsetHeight-hero.offsetHeight;return t>0?Math.min(1,Math.max(0,((band?band.offsetHeight:0)-couv.getBoundingClientRect().top)/t)):0}
 function kick(){if(!fr)fr=requestAnimationFrame(draw)}
-function draw(){fr=0;var t=prog()*(N-1);sh+=(t-sh)*.25;if(Math.abs(t-sh)<.3)sh=t;else kick();
- var i=Math.round(sh);while(i>0&&!ok[i])i--;if(!ok[i]||i===cur||!cv.width)return;cur=i;var g=im[i],w=g.width,h=g.height,k=Math.max(cv.width/w,cv.height/h);
- ctx.drawImage(g,(cv.width-w*k)/2,(cv.height-h*k)/2,w*k,h*k)}
+/* Fondu entre les deux images voisines : le rush n'a que 65 images, sans fondu le geste saute (surtout 57 à 74) */
+function near(i){for(var d=0;d<N;d++){if(ok[i-d])return i-d;if(ok[i+d])return i+d}return -1}
+function paint(g,al){var w=g.width,h=g.height,k=Math.max(cv.width/w,cv.height/h);ctx.globalAlpha=al;ctx.drawImage(g,(cv.width-w*k)/2,(cv.height-h*k)/2,w*k,h*k)}
+function draw(){fr=0;var t=prog()*(N-1);sh+=(t-sh)*.25;if(Math.abs(t-sh)<.01)sh=t;else kick();
+ var a=Math.floor(sh),f=sh-a,b=near(Math.min(N-1,a+1));a=near(a);if(b<a)b=a;if(a<0||!cv.width)return;var key=a+'|'+b+'|'+Math.round(f*24);if(key===cur)return;cur=key;
+ paint(im[a],1);if(b!==a&&f>0)paint(im[b],f);ctx.globalAlpha=1}
 pin();addEventListener('resize',function(){pin();size();cur=-1;kick()});addEventListener('scroll',kick,{passive:true});
 /* Chargement : d'abord le début du geste (000 à 007), puis le reste du plus grossier au plus fin, 4 à la fois */
 function start(){var to=setTimeout(function(){to=0},4000);
