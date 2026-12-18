@@ -4,7 +4,7 @@ export interface Env {
 
   // Variables (wrangler.jsonc → vars)
   SITE_URL: string;              // https://domaine.ch, sans / final
-  CAPACITE: string;              // nombre total de burgers, ex. "200"
+  CAPACITE: string;              // nombre total de burgers, ex. "100"
   CAPACITE_PAR_CRENEAU: string;  // "0" = pas de limite par créneau
   CRENEAUX: string;              // "11h30,12h30,18h30,19h30" ; vide = pas de choix d'heure
   OUVERTURE_RESA: string;        // ISO 8601, ex. "2026-11-24T00:00:00+01:00"
@@ -33,6 +33,7 @@ export interface Reservation {
   creneau: string;
   lang: string;
   accord_at: string;
+  geneva_soul_at: string | null;
   created_at: string;
   servi_at: string | null;
   email_statut: string;

@@ -29,7 +29,7 @@ test('champs refusés', async () => {
 });
 
 test('réservation, puis doublons e-mail et téléphone', async () => {
-  const r = await post('/api/reserver', resa(1));
+  const r = await post('/api/reserver', resa(1, { geneva_soul: true }));
   assert.equal(r.status, 201);
   const d = await r.json();
   assert.match(d.code, /^[2-9A-HJKMNP-Z]{8}$/);
@@ -91,6 +91,11 @@ test('back-office : PIN, liste, servi, double passage, CSV', async () => {
   const csv = new TextDecoder().decode(brut);
   assert.equal(csv.trim().split('\r\n').length, codes.length + 1);
   assert.ok(csv.startsWith('code;prenom;email'));
+  // Geneva Soul : case facultative, cochée par une seule réservation
+  const lignes = csv.trim().split('\r\n').map((l) => l.split(';'));
+  const col = lignes[0].indexOf('geneva_soul_le');
+  assert.ok(col > 0);
+  assert.equal(lignes.slice(1).filter((l) => l[col]).length, 1);
 });
 
 test('back-office : écriture sans JSON refusée', async () => {

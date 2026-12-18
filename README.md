@@ -1,6 +1,6 @@
 # Atelier Paris Burger · Genève
 
-Site de l'ouverture (1er décembre 2026) + réservation des **200 burgers à 2 CHF**.
+Site de l'ouverture (1er décembre 2026) + réservation des **100 burgers à 2 CHF**.
 Pas de caisse, pas de paiement en ligne : le client réserve, reçoit un QR code par e-mail, paie 2 CHF au comptoir.
 
 Base du site : essai 4 de Nouvelle Ardoise (PR MalikPas7a/nouvelle-ardoise-site#280), commande en ligne via Lightspeed (Order Anywhere) depuis la page Genève.
@@ -70,7 +70,7 @@ BASE=http://localhost:8788 npm test
 
 | Variable | Défaut |
 | --- | --- |
-| `CAPACITE` | 200 |
+| `CAPACITE` | 100 |
 | `CAPACITE_PAR_CRENEAU` | 0 (pas de limite par créneau) |
 | `CRENEAUX` | vide = pas de choix d'heure. Pour remettre des créneaux : `11h30,12h30,…` ici **et** le `<fieldset>` des 3 pages Réserver (voir l'historique git) |
 | `OUVERTURE_RESA` / `FERMETURE_RESA` | 24 nov. 2026 00:00 → 1er déc. 2026 20:30 (heure de Genève) |

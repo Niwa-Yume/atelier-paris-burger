@@ -25,7 +25,7 @@
 
   "vars": {
     "SITE_URL": "https://atelier-paris-burger.com",
-    "CAPACITE": "200",
+    "CAPACITE": "100",
     "CAPACITE_PAR_CRENEAU": "0",
     "CRENEAUX": "",
     "OUVERTURE_RESA": "2026-11-24T00:00:00+01:00",

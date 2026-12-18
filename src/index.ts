@@ -140,20 +140,21 @@ app.post('/api/reserver', async (c) => {
   const total = Number(e.CAPACITE);
   const parCreneau = Number(e.CAPACITE_PAR_CRENEAU || 0);
   const accordAt = new Date().toISOString();
+  const genevaSoulAt = b.geneva_soul === true ? accordAt : null; // case facultative
 
   // Une seule requête : D1 exécute les écritures l'une après l'autre, donc le comptage
-  // et l'insertion sont atomiques. Impossible de dépasser la capacité, même à 200 clics simultanés.
+  // et l'insertion sont atomiques. Impossible de dépasser la capacité, même à 100 clics simultanés.
   for (let essai = 0; essai < 3; essai++) {
     const code = nouveauCode();
     try {
       const r = await e.DB.prepare(
-        `INSERT INTO reservations (code, prenom, email, tel, creneau, lang, accord_at)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
+        `INSERT INTO reservations (code, prenom, email, tel, creneau, lang, accord_at, geneva_soul_at)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?10
          WHERE (SELECT COUNT(*) FROM reservations) < ?8
            AND (?9 = 0 OR (SELECT COUNT(*) FROM reservations WHERE creneau = ?5) < ?9)
          RETURNING *`,
       )
-        .bind(code, prenom, email, tel, creneau, lang, accordAt, total, parCreneau)
+        .bind(code, prenom, email, tel, creneau, lang, accordAt, total, parCreneau, genevaSoulAt)
         .first<Reservation>();
 
       if (!r) {
@@ -307,8 +308,8 @@ app.get('/api/admin/export.csv', async (c) => {
     return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   const lignes = [
-    ['code', 'prenom', 'email', 'telephone', 'creneau', 'langue', 'accord_le', 'reserve_le', 'servi_le', 'email'],
-    ...r.results.map((x) => [codeLisible(x.code), x.prenom, x.email, x.tel, x.creneau, x.lang, x.accord_at, x.created_at, x.servi_at, x.email_statut]),
+    ['code', 'prenom', 'email', 'telephone', 'creneau', 'langue', 'accord_le', 'geneva_soul_le', 'reserve_le', 'servi_le', 'email'],
+    ...r.results.map((x) => [codeLisible(x.code), x.prenom, x.email, x.tel, x.creneau, x.lang, x.accord_at, x.geneva_soul_at, x.created_at, x.servi_at, x.email_statut]),
   ].map((l) => l.map(cellule).join(';'));
   return new Response('﻿' + lignes.join('\r\n'), {
     headers: {
