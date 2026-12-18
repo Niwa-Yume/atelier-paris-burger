@@ -3,7 +3,7 @@
 Site de l'ouverture (1er décembre 2026) + réservation des **200 burgers à 2 CHF**.
 Pas de caisse, pas de paiement en ligne : le client réserve, reçoit un QR code par e-mail, paie 2 CHF au comptoir.
 
-Base du site : essai 4 de Nouvelle Ardoise (PR MalikPas7a/nouvelle-ardoise-site#280), sans la commande en ligne.
+Base du site : essai 4 de Nouvelle Ardoise (PR MalikPas7a/nouvelle-ardoise-site#280), commande en ligne via Lightspeed (Order Anywhere) depuis la page Genève.
 
 ## Architecture
 
