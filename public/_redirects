@@ -1,7 +1,13 @@
-# Pas de commande en ligne : les anciennes pages Commander mènent à la réservation
-/commander/*     /reserver/      301
-/commander       /reserver/      301
-/en/commander/*  /en/reserver/   301
-/en/commander    /en/reserver/   301
-/es/commander/*  /es/reserver/   301
-/es/commander    /es/reserver/   301
+# Offre des burgers à 2 CHF terminée : les anciennes pages Réserver et Commander mènent à Genève
+/reserver/*      /geneve/        301
+/reserver        /geneve/        301
+/en/reserver/*   /en/geneve/     301
+/en/reserver     /en/geneve/     301
+/es/reserver/*   /es/geneve/     301
+/es/reserver     /es/geneve/     301
+/commander/*     /geneve/        301
+/commander       /geneve/        301
+/en/commander/*  /en/geneve/     301
+/en/commander    /en/geneve/     301
+/es/commander/*  /es/geneve/     301
+/es/commander    /es/geneve/     301
